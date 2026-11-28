@@ -14,4 +14,4 @@ Waypoint is a browser-based organizational coordination hub. The recovered Hikin
 - [Resource navigation](Microsoft-365-Navigation.md)
 - [Task management and Power Automate](Task-Management-and-Power-Automate.md)
 
-Live Planner task assignment and workflow automation are planned; the public navigator currently supports imported link catalogs.
+The original organizational edition already includes a Power Apps/SharePoint task workflow and references Power Automate. Public migration and deployed flow validation remain outstanding; native Planner task creation is not confirmed. The public navigator currently supports imported link catalogs.
