@@ -16,9 +16,9 @@ Waypoint is a searchable navigation hub for teams that struggle to find files, f
 
 The navigator is a new public implementation of the original project's catalog-search concept. It does not automatically crawl Teams or SharePoint, search document contents, authenticate users, or synchronize records. The original organization's full application has not been published because it contains private records and configuration. The earlier [dashboard preview](preview/index.html) remains available separately.
 
-## Planned task and workflow integrations
+## Existing organizational task workflows and public migration
 
-Waypoint is also intended to let authorized coordinators create and assign Microsoft Planner tasks linked to discovered resources, automate reminders and approvals using Power Automate, and optionally integrate Microsoft Lists, To Do and Power Apps. These live integrations are not yet implemented in the public navigator. See the [task management and Power Automate guide](docs/Task-Management-and-Power-Automate.md).
+The original organizational edition includes officer task assignment, Power Apps task access, SharePoint Lists task creation and editing, role-based views, deadlines, recurring duties and draft/export fallback. Its workbook documentation describes Power Automate notifications and document generation. These capabilities are being migrated to a reusable public edition; deployed flow verification and native Microsoft Planner integration remain unconfirmed. See the [task management and Power Automate guide](docs/Task-Management-and-Power-Automate.md).
 
 ## Documentation
 
