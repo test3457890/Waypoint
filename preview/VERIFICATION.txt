@@ -1,0 +1,15 @@
+Initial render: 11 records
+Tasks filter: 3 records
+Teams filter: 3 records
+Resources filter: 2 records
+Risks filter: 2 records
+Training filter: 1 record
+Role filter
+Empty search state
+Text search
+Dark mode
+Mobile width: no horizontal overflow
+No uncaught JavaScript errors
+No external network requests
+
+13 checks passed in local Chromium using page.set_content. GitHub HTML blob SHA matches the tested file: e692821748e3d263ce51ee740e125644e719aa17. File URL navigation was blocked by the testing environment, so local file navigation itself was not tested.
