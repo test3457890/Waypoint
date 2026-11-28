@@ -1,0 +1,23 @@
+name: Discovery mock tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'discovery/**'
+      - '.github/workflows/discovery.yml'
+  pull_request:
+    paths:
+      - 'discovery/**'
+      - '.github/workflows/discovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s discovery -p 'test_*.py' -v
