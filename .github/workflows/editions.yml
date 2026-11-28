@@ -1,0 +1,29 @@
+name: Public edition verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'editions/**'
+      - '.github/workflows/editions.yml'
+  pull_request:
+    paths:
+      - 'editions/**'
+      - '.github/workflows/editions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python editions/test_editions.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-edition-screenshots
+          path: editions/*.png
