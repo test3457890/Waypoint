@@ -19,3 +19,11 @@
 - [ ] Add optional Teams notifications, Lists-based workflows, reminders and approvals.
 - [ ] Evaluate To Do and Power Apps integration.
 - [ ] Test in an authorized Microsoft 365 tenant before claiming live support.
+
+## Implementation update
+
+- [x] Experimental delegated Graph discovery utility and mock tests; live tenant verification still outstanding.
+- [x] Wiki home and sidebar source files; native wiki initialization and publication pending.
+- [x] Fix CI runner compatibility; dashboard workflow passed.
+- [ ] Confirm corrected navigator workflow and official prerelease publication.
+- [ ] Fully sanitize and port original organizational application, including its embedded data, links, artwork and task workflows.
