@@ -29,3 +29,9 @@ Waypoint is also intended to let authorized coordinators create and assign Micro
 - [Contributing](CONTRIBUTING.md)
 
 Never upload real internal catalogs to this public repository. Microsoft controls resource access; Waypoint is not an authorization system.
+
+## Experimental automatic discovery
+
+The optional [Microsoft Graph discovery utility](discovery/README.md) reads authorized Teams and SharePoint metadata into a local navigator catalog. Its mock-test workflow passed; live tenant sign-in and discovery still require validation. Do not upload private catalogs.
+
+[Wiki publishing instructions](docs/Wiki-Publishing.md) | [Native wiki](https://github.com/test3457890/Waypoint/wiki) | [Releases](https://github.com/test3457890/Waypoint/releases)
