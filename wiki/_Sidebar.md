@@ -1,0 +1,6 @@
+- [Home](Home)
+- [Navigation guide](https://github.com/test3457890/Waypoint/blob/main/docs/Microsoft-365-Navigation.md)
+- [Discovery setup](https://github.com/test3457890/Waypoint/blob/main/discovery/README.md)
+- [Tasks and automation](https://github.com/test3457890/Waypoint/blob/main/docs/Task-Management-and-Power-Automate.md)
+- [Security](https://github.com/test3457890/Waypoint/blob/main/SECURITY.md)
+- [Roadmap](https://github.com/test3457890/Waypoint/blob/main/ROADMAP.md)
