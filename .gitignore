@@ -1,0 +1,11 @@
+# Local Microsoft workspace data and credentials
+.env
+.env.*
+!.env.example
+private-catalog*.json
+waypoint-catalog*.json
+*.token
+__pycache__/
+.venv/
+navigator/screenshots/
+preview/screenshots/
