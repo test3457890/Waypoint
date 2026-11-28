@@ -1,7 +1,7 @@
 # Screenshots
 
-The limited public preview uses a fictional workspace. Genuine browser screenshots of the dashboard, tasks, risks in dark mode and mobile layout can be reproduced using `preview/capture.py`.
+Waypoint screenshots use fictional resource catalogs and task records. No real organizational content is needed.
 
-Install Playwright in a virtual environment, run `python -m playwright install chromium`, then `python preview/capture.py`. PNG files are written to `preview/screenshots/`.
+The navigator test script (navigator/test_navigator.py) generates desktop, dark-mode and mobile screenshots. The earlier dashboard example can be captured using preview/capture.py.
 
-If the Preview verification workflow is available, successful runs provide a downloadable artifact containing screenshots and the preview. No screenshot represents the full organizational application.
+Install Playwright in a virtual environment, run python -m playwright install chromium, then run the appropriate test or capture script. Successful GitHub Actions runs provide screenshot artifacts. Optional workspace screenshots depend on their separate browser verification.
