@@ -2,12 +2,15 @@
 
 ## Unreleased
 
-- Added repository introduction, contribution guidance and pull request template.
-- Added initial documentation, security policy and public release roadmap.
-- Recovered application source remains pending public-safe import and testing.
+- Added optional project workspace examples and a local task workspace with recurring drafts and configurable Microsoft links.
+- Clarified privacy boundaries and unified product documentation.
+- Added automated browser verification for optional workspaces; failures remain under review.
 
-- Documented the Microsoft Teams and SharePoint navigation purpose and planned Planner task assignment, Power Automate workflows, Microsoft Lists, To Do and Power Apps integrations. No live task integration is claimed.
+## Navigator preview 0.2.0
 
-- Corrected task-management classification after inspecting original organizational source: existing Power Apps and SharePoint task workflows, documented Power Automate actions, public migration outstanding; native Planner integration not confirmed.
+- Added searchable Teams and SharePoint resource catalogs with local import and export.
+- Added experimental Microsoft Graph discovery and mock tests.
+- Added browser testing, screenshot generation and a downloadable prerelease.
+- Added contribution guidance and security documentation.
 
-- Published three unbranded public adaptations derived from the original drone/cyber, flight simulation and organization applications, with fictional records or empty task drafts. Added edition documentation and automated browser verification.
+Live Microsoft tenant discovery and native task submission require further verification.
