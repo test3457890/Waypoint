@@ -4,6 +4,22 @@ A smarter file and resource manager for Microsoft Teams and SharePoint.
 
 Waypoint helps people find files, folders, channels, sites, lists and organizational resources across Microsoft 365 without navigating complicated workspace structures. It provides a searchable navigation layer over existing Microsoft services rather than replacing them.
 
+<!-- waypoint-gallery-start -->
+## Screenshots
+
+Actual browser captures of the public navigator v0.2.0, using a fictional workspace. No private organizational records or logos are shown.
+
+### Resource navigator
+
+![Waypoint resource navigator in light mode](screenshots/navigator.png)
+
+| Dark mode | Mobile layout |
+| --- | --- |
+| ![Dark mode navigator](screenshots/navigator-dark.png) | ![Mobile navigator](screenshots/navigator-mobile.png) |
+
+[Browse all screenshots](screenshots)
+<!-- waypoint-gallery-end -->
+
 ## Get started
 
 [Download the repository](https://github.com/test3457890/Waypoint/archive/refs/heads/main.zip), extract it and open `navigator/index.html` in a modern browser.
