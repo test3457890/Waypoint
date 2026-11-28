@@ -10,15 +10,16 @@
 - [ ] Select a license with the owner after checking third-party rights.
 - [ ] Enable and verify main branch protection and private vulnerability reporting.
 
-## Microsoft 365 task and automation roadmap
+## Existing Microsoft 365 task workflows and public migration
 
-- [ ] Add authorized Microsoft Entra ID sign-in and Graph discovery.
-- [ ] Create Planner tasks from resource search results with assignees, plan, dates and links.
-- [ ] Add task tracking and synchronization with confirmed service results.
-- [ ] Provide a Power Automate integration guide and deployable, tenant-authorized flow templates.
-- [ ] Add optional Teams notifications, Lists-based workflows, reminders and approvals.
-- [ ] Evaluate To Do and Power Apps integration.
-- [ ] Test in an authorized Microsoft 365 tenant before claiming live support.
+- [x] Original organizational task assignment, role views, deadlines and recurring duties present in recovered source.
+- [x] Original Power Apps task-app access and SharePoint Lists direct task read/write code present; original instructions report owner-session create/edit verification.
+- [x] Power Automate alerts and document generation described in the original workbook; deployed flows and run history not independently verified.
+- [ ] Recover and sanitize existing task app configuration, list schema and authorized Power Automate flow definitions for public reuse.
+- [ ] Port existing task assignment, shared task views and safe draft fallback into the public navigator.
+- [ ] Verify native Planner support separately; current recovered evidence does not establish it.
+- [ ] Validate integrations in an authorized test tenant, including permissions, retries and successful task persistence.
+- [ ] Evaluate additional To Do and Teams notifications where not already supported.
 
 ## Implementation update
 
