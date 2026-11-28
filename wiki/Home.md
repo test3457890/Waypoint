@@ -1,21 +1,21 @@
 # Waypoint
 
-Waypoint is a centralized search and navigation hub for Microsoft Teams and SharePoint. It helps people locate files, folders, channels, sites, lists and organizational resources and open them in their original Microsoft workspace.
+A smarter file and resource manager for Microsoft Teams and SharePoint. Find files, folders, channels, sites and lists in a searchable workspace and open their original locations.
 
 ## Getting started
 
-Download the [public navigator](https://github.com/test3457890/Waypoint/tree/main/navigator), or use the [releases page](https://github.com/test3457890/Waypoint/releases). Open navigator/index.html in a modern browser.
+Download the [navigator prerelease](https://github.com/test3457890/Waypoint/releases/tag/navigator-preview-0.2.0), extract it and open navigator/index.html in a modern browser.
 
-The public navigator uses imported catalogs. An experimental optional Microsoft Graph discovery utility can generate a catalog after authorized Microsoft sign-in. Live tenant testing is outstanding.
+Import your own authorized resource catalog locally. Optional Graph discovery requires Microsoft authorization and live tenant validation.
 
 ## Guides
 
-- [Navigation and configuration](https://github.com/test3457890/Waypoint/blob/main/docs/Microsoft-365-Navigation.md)
-- [Microsoft Graph discovery](https://github.com/test3457890/Waypoint/blob/main/discovery/README.md)
-- [Task assignment and Power Automate roadmap](https://github.com/test3457890/Waypoint/blob/main/docs/Task-Management-and-Power-Automate.md)
+- [Navigation](https://github.com/test3457890/Waypoint/blob/main/docs/Microsoft-365-Navigation.md)
+- [Discovery setup](https://github.com/test3457890/Waypoint/blob/main/discovery/README.md)
+- [Task management and automation](https://github.com/test3457890/Waypoint/blob/main/docs/Task-Management-and-Power-Automate.md)
 - [Security](https://github.com/test3457890/Waypoint/blob/main/SECURITY.md)
 - [Roadmap](https://github.com/test3457890/Waypoint/blob/main/ROADMAP.md)
 
-Planner and Power Automate live task workflows are planned. Microsoft permissions remain authoritative. Never publish private organization catalogs.
+Local task drafts and configurable Microsoft service links are available in the current repository. Live task submission and automation are not verified public features.
 
-The original organizational edition is not yet cleared for public release.
+Waypoint distributes software, not organization records. Keep private catalogs, credentials and branding out of public GitHub.
