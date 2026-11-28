@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'navigator/**'
+      - 'discovery/**'
       - '.github/workflows/navigator-release.yml'
 permissions:
   contents: read
@@ -19,7 +20,8 @@ jobs:
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: python navigator/test_navigator.py
-      - run: zip -r Waypoint-navigator.zip navigator docs README.md SECURITY.md
+      - run: python -m unittest discover -s discovery -p 'test_*.py' -v
+      - run: zip -r Waypoint-navigator.zip navigator discovery docs wiki README.md SECURITY.md -x '*/__pycache__/*'
       - uses: actions/upload-artifact@v4
         with:
           name: Waypoint-navigator
@@ -39,6 +41,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag="navigator-preview-0.1.0"
+          tag="navigator-preview-0.2.0"
           if gh release view "$tag" >/dev/null 2>&1; then echo "Prerelease already exists"; exit 0; fi
-          gh release create "$tag" Waypoint-navigator.zip --target "$GITHUB_SHA" --prerelease --title "Waypoint Navigator Preview" --notes "Tested catalog-based Teams and SharePoint navigator. Not a full original application or live Microsoft Graph integration."
+          gh release create "$tag" Waypoint-navigator.zip --target "$GITHUB_SHA" --prerelease --title "Waypoint Navigator Preview" --notes "Tested catalog-based Teams and SharePoint navigator. Includes experimental Microsoft Graph discovery with mock tests. Not a full original application or live-verified Microsoft integration."
