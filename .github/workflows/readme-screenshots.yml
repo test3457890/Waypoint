@@ -1,0 +1,76 @@
+name: Publish README screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/readme-screenshots.yml'
+permissions:
+  contents: write
+concurrency:
+  group: readme-screenshots
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Retrieve verified navigator screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release download navigator-preview-0.2.0 --pattern Waypoint-navigator.zip --dir "$RUNNER_TEMP"
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import os
+          names = ("navigator.png", "navigator-dark.png", "navigator-mobile.png")
+          dest = Path("screenshots")
+          dest.mkdir(exist_ok=True)
+          with ZipFile(Path(os.environ["RUNNER_TEMP"]) / "Waypoint-navigator.zip") as z:
+              for name in names:
+                  info = z.getinfo("navigator/screenshots/" + name)
+                  assert 0 < info.file_size < 5_000_000, name
+                  data = z.read(info)
+                  assert data.startswith(b"\x89PNG\r\n\x1a\n"), name
+                  (dest / name).write_bytes(data)
+          readme = Path("README.md")
+          old = readme.read_text(encoding="utf-8")
+          gallery = """<!-- waypoint-gallery-start -->
+          ## Screenshots
+
+          Actual browser captures of the public navigator v0.2.0, using a fictional workspace. No private organizational records or logos are shown.
+
+          ### Resource navigator
+
+          ![Waypoint resource navigator in light mode](screenshots/navigator.png)
+
+          | Dark mode | Mobile layout |
+          | --- | --- |
+          | ![Dark mode navigator](screenshots/navigator-dark.png) | ![Mobile navigator](screenshots/navigator-mobile.png) |
+
+          [Browse all screenshots](screenshots)
+          <!-- waypoint-gallery-end -->
+
+          """
+          if "<!-- waypoint-gallery-start -->" in old:
+              start = old.index("<!-- waypoint-gallery-start -->")
+              end = old.index("<!-- waypoint-gallery-end -->", start) + len("<!-- waypoint-gallery-end -->")
+              new = old[:start] + gallery.rstrip() + old[end:]
+          else:
+              assert "## Get started" in old
+              new = old.replace("## Get started", gallery + "## Get started", 1)
+          readme.write_text(new, encoding="utf-8")
+          PY
+      - name: Commit screenshot gallery
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md screenshots/navigator.png screenshots/navigator-dark.png screenshots/navigator-mobile.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Show verified navigator screenshots on repository homepage"
+          git push origin HEAD:main
