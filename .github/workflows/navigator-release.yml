@@ -1,11 +1,16 @@
 name: Navigator prerelease
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'navigator/**'
+      - '.github/workflows/navigator-release.yml'
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +27,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
@@ -34,5 +39,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag="navigator-preview-${GITHUB_RUN_NUMBER}"
+          tag="navigator-preview-0.1.0"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "Prerelease already exists"; exit 0; fi
           gh release create "$tag" Waypoint-navigator.zip --target "$GITHUB_SHA" --prerelease --title "Waypoint Navigator Preview" --notes "Tested catalog-based Teams and SharePoint navigator. Not a full original application or live Microsoft Graph integration."
