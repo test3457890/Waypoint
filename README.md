@@ -1,21 +1,27 @@
 # Waypoint
 
-Waypoint is a browser-based project coordination hub for teams, roles, tasks, resources, risks, and training.
+Find your way through Microsoft Teams and SharePoint.
 
-## Public preview
+Waypoint is a searchable navigation hub for teams that struggle to find files, folders, channels, sites, lists, procedures and project resources scattered across Microsoft 365. It organizes links, titles, paths and keywords into a single interface, without replacing Teams or SharePoint.
 
-A limited fictional-data preview is now available in [preview/index.html](preview/index.html). [Download the repository ZIP](https://github.com/test3457890/Waypoint/archive/refs/heads/main.zip), extract it and open the HTML in a modern browser. Search, role filters, sample workspace navigation and dark mode are implemented. The full original application is not yet imported; the preview does not connect to live systems or save records.
+## Try the public navigator
+
+[Download the repository ZIP](https://github.com/test3457890/Waypoint/archive/refs/heads/main.zip), extract it, and open `navigator/index.html` in a modern browser.
+
+- Search file names, folder paths and keywords.
+- Filter by Teams or SharePoint and resource type.
+- Import your own local JSON link catalog and export it for your authorized team.
+- Open the original Microsoft resource under your existing account permissions.
+- Explore a fictional workspace without connecting an account.
+
+The navigator is a new public implementation of the original project's catalog-search concept. It does not automatically crawl Teams or SharePoint, search document contents, authenticate users, or synchronize records. The original organization's full application has not been published because it contains private records and configuration. The earlier [dashboard preview](preview/index.html) remains available separately.
 
 ## Documentation
 
+- [Microsoft 365 navigation guide](docs/Microsoft-365-Navigation.md)
 - [Documentation home](docs/Home.md)
-- [Getting started](docs/Getting-Started.md)
-- [Screenshots](docs/Screenshots.md)
-- [Download and release guide](docs/Release-Guide.md)
-- [Verification results](preview/VERIFICATION.txt)
+- [Security policy](SECURITY.md)
 - [Roadmap](ROADMAP.md)
-- [Security](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
 
-## Contributing
-
-Submit changes through a fork and pull request. Describe the change, tests and privacy implications. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Never upload real internal catalogs to this public repository. Microsoft controls resource access; Waypoint is not an authorization system.
