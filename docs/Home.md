@@ -8,3 +8,10 @@ Waypoint is a browser-based organizational coordination hub. The recovered Hikin
 - [Security and privacy](../SECURITY.md)
 - [Roadmap](../ROADMAP.md)
 - [Contributing](../CONTRIBUTING.md)
+
+## Microsoft 365 navigation and task coordination
+
+- [Resource navigation](Microsoft-365-Navigation.md)
+- [Task management and Power Automate](Task-Management-and-Power-Automate.md)
+
+Live Planner task assignment and workflow automation are planned; the public navigator currently supports imported link catalogs.
