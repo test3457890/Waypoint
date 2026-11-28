@@ -35,3 +35,12 @@ Never upload real internal catalogs to this public repository. Microsoft control
 The optional [Microsoft Graph discovery utility](discovery/README.md) reads authorized Teams and SharePoint metadata into a local navigator catalog. Its mock-test workflow passed; live tenant sign-in and discovery still require validation. Do not upload private catalogs.
 
 [Wiki publishing instructions](docs/Wiki-Publishing.md) | [Native wiki](https://github.com/test3457890/Waypoint/wiki) | [Releases](https://github.com/test3457890/Waypoint/releases)
+
+## Public editions based on original applications
+
+- [Drone and cyber project edition](editions/cyber/index.html)
+- [Flight simulation edition](editions/flight-simulation/index.html)
+- [Organization and club task edition](editions/organization/index.html)
+- [Edition guide, provenance, and limitations](editions/README.md)
+
+Original organization and team logos, personal records and private Microsoft workspace details have been deliberately omitted. The two cyber editions retain the original navigation, onboarding, tasks guide, risks and training code with fictional catalogs. The organization edition reuses the original recurrence, status and task schema logic; live Microsoft task persistence and the full original club operational modules remain to be ported. No organizational endorsement is implied.
