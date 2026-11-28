@@ -1,0 +1,38 @@
+name: Navigator prerelease
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python navigator/test_navigator.py
+      - run: zip -r Waypoint-navigator.zip navigator docs README.md SECURITY.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Waypoint-navigator
+          path: Waypoint-navigator.zip
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Waypoint-navigator
+      - name: Publish tested prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="navigator-preview-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" Waypoint-navigator.zip --target "$GITHUB_SHA" --prerelease --title "Waypoint Navigator Preview" --notes "Tested catalog-based Teams and SharePoint navigator. Not a full original application or live Microsoft Graph integration."
