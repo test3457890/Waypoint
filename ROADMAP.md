@@ -28,3 +28,11 @@
 - [x] Fix CI runner compatibility; dashboard workflow passed.
 - [ ] Confirm corrected navigator workflow and official prerelease publication.
 - [ ] Fully sanitize and port original organizational application, including its embedded data, links, artwork and task workflows.
+
+## Original edition migration
+
+- [x] Publish logo-free, fictional-data adaptations of the drone/cyber and flight simulation hubs.
+- [x] Publish the organization task edition using original task recurrence and schema logic.
+- [x] Document removed branding, source provenance and limitations.
+- [ ] Verify browser tests for all three editions.
+- [ ] Port remaining original organization operational modules and live Microsoft task persistence after sanitization and tenant testing.
