@@ -1,5 +1,7 @@
 # Download and release guide
 
-The current public preview is available as `preview/index.html`. Download the [repository ZIP](https://github.com/test3457890/Waypoint/archive/refs/heads/main.zip), extract it and open that file in a modern browser. No installation is necessary.
+Download [Waypoint Navigator preview 0.2.0](https://github.com/test3457890/Waypoint/releases/tag/navigator-preview-0.2.0), extract the ZIP and open navigator/index.html in a modern browser.
 
-This is not a full release. The original workspace includes private records and must be sanitized before publication. A formal GitHub release should identify the exact tested commit, state limitations, and attach a ZIP with authentic screenshots and verification results. Use a prerelease label until the full application is reviewed.
+The [current repository ZIP](https://github.com/test3457890/Waypoint/archive/refs/heads/main.zip) also contains optional workspace examples added after the prerelease. Their browser verification is not complete.
+
+Release packages should identify the tested commit, include software and fictional examples only, and describe verified functionality and outstanding limitations. Do not bundle any real organization data, credentials or branding.
