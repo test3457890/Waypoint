@@ -1,38 +1,27 @@
-# Roadmap
+# Waypoint roadmap
 
-- [x] Establish repository and contribution guidelines.
-- [x] Add initial source-grounded documentation and security policy.
-- [ ] Separate application logic from private organizational configuration.
-- [ ] Create a synthetic sample workspace and review all assets and data.
-- [ ] Import reviewed application source and run functional and security tests.
-- [ ] Capture genuine screenshots from the sanitized build.
-- [ ] Publish installation instructions and downloadable release.
-- [ ] Select a license with the owner after checking third-party rights.
-- [ ] Enable and verify main branch protection and private vulnerability reporting.
+## Available
 
-## Existing Microsoft 365 task workflows and public migration
+- [x] General-purpose Teams and SharePoint catalog navigator.
+- [x] Metadata search, filtering, local catalog import and export.
+- [x] Fictional sample workspace.
+- [x] Experimental Microsoft Graph discovery utility and mock tests.
+- [x] Local task workspace with recurring drafts and configurable Microsoft service links.
+- [x] Optional project workspace examples.
+- [x] Navigator preview release and download instructions.
+- [x] Software documentation and contribution guidelines.
 
-- [x] Original organizational task assignment, role views, deadlines and recurring duties present in recovered source.
-- [x] Original Power Apps task-app access and SharePoint Lists direct task read/write code present; original instructions report owner-session create/edit verification.
-- [x] Power Automate alerts and document generation described in the original workbook; deployed flows and run history not independently verified.
-- [ ] Recover and sanitize existing task app configuration, list schema and authorized Power Automate flow definitions for public reuse.
-- [ ] Port existing task assignment, shared task views and safe draft fallback into the public navigator.
-- [ ] Verify native Planner support separately; current recovered evidence does not establish it.
-- [ ] Validate integrations in an authorized test tenant, including permissions, retries and successful task persistence.
-- [ ] Evaluate additional To Do and Teams notifications where not already supported.
+## Development and verification
 
-## Implementation update
+- [ ] Validate Microsoft Graph discovery in an authorized tenant.
+- [ ] Unify navigation, configurable workspace views and task workflows.
+- [ ] Implement and verify authorized live task persistence, including supported Microsoft Planner operations.
+- [ ] Provide reusable Power Automate deployment guidance and verify authorized flows.
+- [ ] Add favorites, recent resources and additional resource discovery options.
+- [ ] Resolve optional workspace browser test failures and verify screenshots.
+- [ ] Publish native GitHub Wiki pages.
+- [ ] Select a license and verify repository security settings.
 
-- [x] Experimental delegated Graph discovery utility and mock tests; live tenant verification still outstanding.
-- [x] Wiki home and sidebar source files; native wiki initialization and publication pending.
-- [x] Fix CI runner compatibility; dashboard workflow passed.
-- [ ] Confirm corrected navigator workflow and official prerelease publication.
-- [ ] Fully sanitize and port original organizational application, including its embedded data, links, artwork and task workflows.
+## Privacy requirement
 
-## Original edition migration
-
-- [x] Publish logo-free, fictional-data adaptations of the drone/cyber and flight simulation hubs.
-- [x] Publish the organization task edition using original task recurrence and schema logic.
-- [x] Document removed branding, source provenance and limitations.
-- [ ] Verify browser tests for all three editions.
-- [ ] Port remaining original organization operational modules and live Microsoft task persistence after sanitization and tenant testing.
+Public releases must contain software, documentation and fictional examples only. Real organizational records, branding, private links, credentials and deployment configuration are not release deliverables.
