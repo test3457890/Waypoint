@@ -1,6 +1,7 @@
 """Read-only Microsoft 365 discovery for Waypoint. No credentials are persisted."""
 import argparse
 import json
+import os
 import sys
 import time
 import uuid
@@ -12,6 +13,29 @@ from urllib.error import HTTPError
 
 BASE = "https://graph.microsoft.com/v1.0/"
 SCOPES = ["Team.ReadBasic.All", "Channel.ReadBasic.All", "Sites.Read.All", "Files.Read.All"]
+
+MAX_GRAPH_RESPONSE_BYTES = 8 * 1024 * 1024
+
+
+def read_graph_json(response):
+    raw = response.read(MAX_GRAPH_RESPONSE_BYTES + 1)
+    if len(raw) > MAX_GRAPH_RESPONSE_BYTES:
+        raise RuntimeError("Graph response exceeds size limit")
+    try:
+        data = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError):
+        raise RuntimeError("Invalid Graph JSON response") from None
+    if not isinstance(data, dict):
+        raise RuntimeError("Unexpected Graph response shape")
+    return data
+
+
+def write_catalog(path, data):
+    # Exclusive creation and restrictive POSIX permissions. Windows inherits ACLs.
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "wb") as out:
+        out.write(data)
+
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -45,7 +69,7 @@ class Graph:
             try:
                 req = Request(url, headers={"Authorization": "Bearer " + self.token, "Accept": "application/json"})
                 with self.opener.open(req, timeout=30) as response:
-                    return json.load(response)
+                    return read_graph_json(response)
             except HTTPError as exc:
                 if exc.code not in (429, 503, 504) or attempt == 3:
                     raise RuntimeError("Graph HTTP " + str(exc.code)) from None
@@ -149,8 +173,7 @@ def main():
     data = json.dumps(records, ensure_ascii=False, indent=2).encode("utf-8")
     if len(data) > 2 * 1024 * 1024:
         raise SystemExit("Catalog exceeds navigator import limit; rerun with a smaller limit.")
-    with args.output.open("xb") as out:
-        out.write(data)
+    write_catalog(args.output, data)
     print("Exported", len(records), "resource links. Keep the catalog private.")
     for warning in warnings:
         print("Warning:", warning, file=sys.stderr)
