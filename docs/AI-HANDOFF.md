@@ -25,11 +25,11 @@
 
 - Branch: `feat/resource-ownership-and-stale-review`
 - Baseline `main` SHA: `91a0e1ec9306c754bb1420565027d0d56c8969dd`
-- Feature commit SHA: recorded in the follow-up commit containing the Draft PR URL.
+- Feature commit SHA: `b73ae947ae264ba8e2217a67cd1b4538575080ff`
 
 ## Pull request link
 
-- Pending creation immediately after push.
+- Draft PR #5: https://github.com/test3457890/Waypoint/pull/5
 
 ## Tests performed and actual results
 
