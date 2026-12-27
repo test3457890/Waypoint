@@ -5,10 +5,9 @@ on:
     paths:
       - 'discovery/**'
       - '.github/workflows/discovery.yml'
+  # The unit job is required for every PR by the main branch ruleset.
   pull_request:
-    paths:
-      - 'discovery/**'
-      - '.github/workflows/discovery.yml'
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
