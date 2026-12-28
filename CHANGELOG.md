@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added `Start-Here.html`, a one-button page for people who download the ZIP.
 - Added optional project workspace examples and a local task workspace with recurring drafts and configurable Microsoft links.
 - Clarified privacy boundaries and unified product documentation.
 - Added automated browser verification for optional workspaces; failures remain under review.
