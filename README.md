@@ -22,7 +22,7 @@ Actual browser captures of the public navigator v0.2.0, using a fictional worksp
 
 ## Get started
 
-[Download the repository](https://github.com/test3457890/Waypoint/archive/refs/heads/main.zip), extract it and open `navigator/index.html` in a modern browser.
+[Download the repository](https://github.com/test3457890/Waypoint/archive/refs/heads/main.zip), extract it, open `Start-Here.html` and press **Open Waypoint**. You can also open `navigator/index.html` directly.
 
 - Search resource titles, folder paths and keywords.
 - Filter by Microsoft service and resource type.
