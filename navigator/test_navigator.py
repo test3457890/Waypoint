@@ -28,6 +28,17 @@ with sync_playwright() as p:
     upload([{**record,"url":"javascript:alert(1)"}])
     page.get_by_text("Import rejected:", exact=False).wait_for()
     assert page.locator("#results a").get_attribute("href") == record["url"]
+    upload([{**record, "accessToken": "x"}])
+    page.get_by_text("must not include", exact=False).wait_for()
+    page.locator("#sample").click()
+    page.locator("#reviewStatus").select_option("stale")
+    assert page.locator("#results article").count() == 7
+    assert page.locator("#results .stale").count() == 7
+    for date, stale in (("2000-01-01", 1), ("2999-01-01", 1)):
+        upload([{**record, "ownerRole": "Lead", "lastReviewed": date}])
+        page.get_by_text("Imported 1 resources.", exact=True).wait_for()
+        page.locator("#reviewStatus").select_option("stale")
+        assert page.locator("#results article").count() == stale
     page.locator("#sample").click()
     assert page.locator("#results article").count() == 7
     out = root / "screenshots"

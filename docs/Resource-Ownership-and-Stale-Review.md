@@ -11,7 +11,9 @@ Existing 6-field catalog records (`title`, `platform`, `kind`, `path`, `keywords
 - `lastReviewed`: ISO date (`YYYY-MM-DD`) of the most recent metadata check.
 - `reviewCycleDays`: positive integer review interval (`1` to `3650`, default `90` days).
 
-Records containing forbidden content or credential keys (`content`, `body`, `document_body`, `raw_bytes`, `file_bytes`, `token`, `access_token`, `secret`) are rejected in both `discovery/ownership_catalog.py` and `navigator/index.html`.
+Records containing forbidden content or credential keys (`content`, `body`, `document_body`, `raw_bytes`, `file_bytes`, `token`, `access_token`, `secret`) are rejected, whatever their capital letters or separators (`accessToken` counts as `access_token`), in both `discovery/ownership_catalog.py` and `navigator/index.html`.
+
+Both use the same review rules. A record needs a review when it was never reviewed, when the review is older than its cycle (90 days if none is set), or when the review date is more than one day in the future.
 
 ## Navigator Workflow
 

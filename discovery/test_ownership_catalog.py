@@ -56,7 +56,7 @@ class OwnershipCatalogTests(unittest.TestCase):
 
     def test_rejects_document_contents_credentials_and_bad_links(self):
         base = dict(SYNTHETIC_OWNERSHIP_CATALOG[0])
-        for bad_key in ("content", "body", "raw_bytes", "access_token", "secret"):
+        for bad_key in ("content", "body", "raw_bytes", "access_token", "secret", "Content", "accessToken", "ACCESS-TOKEN"):
             rec = dict(base)
             rec[bad_key] = "redacted-fixture"
             with self.subTest(bad_key=bad_key), self.assertRaisesRegex(ValueError, "must not include"):
@@ -69,6 +69,14 @@ class OwnershipCatalogTests(unittest.TestCase):
         bad_date = dict(base, lastReviewed="2026-13-45")
         with self.assertRaisesRegex(ValueError, "lastReviewed"):
             validate_ownership_catalog([bad_date])
+
+    def test_future_review_date_needs_a_review(self):
+        base = dict(SYNTHETIC_OWNERSHIP_CATALOG[0])
+        def reasons(date):
+            report = evaluate_stale_resources([dict(base, lastReviewed=date)], reference_date="2026-12-26")
+            return [reason for item in report["findings"] for reason in item["reasons"]], report["staleOrUnreviewedCount"]
+        self.assertEqual(reasons("2026-12-27"), ([], 0))
+        self.assertEqual(reasons("2027-12-26"), (["review_date_in_future"], 1))
 
     def test_stale_and_unowned_evaluation_and_no_clobber_export(self):
         report = evaluate_stale_resources(

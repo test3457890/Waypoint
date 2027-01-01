@@ -29,6 +29,12 @@ FORBIDDEN_CONTENT_KEYS = frozenset(
     }
 )
 
+
+def _plain_key(key: Any) -> str:
+    """Ignore case and separators, so accessToken and Access-Token count as access_token."""
+    return str(key).lower().replace("_", "").replace("-", "").replace(" ", "")
+
+
 SYNTHETIC_OWNERSHIP_CATALOG: list[dict[str, Any]] = [
     {
         "title": "New member onboarding guide",
@@ -142,7 +148,8 @@ def validate_ownership_catalog(records: Sequence[Mapping[str, Any]]) -> list[dic
     for idx, rec in enumerate(records, start=1):
         if not isinstance(rec, Mapping):
             raise ValueError(f"Record {idx} must be an object.")
-        forbidden_present = FORBIDDEN_CONTENT_KEYS.intersection(rec.keys())
+        blocked = {_plain_key(key) for key in FORBIDDEN_CONTENT_KEYS}
+        forbidden_present = {str(key) for key in rec if _plain_key(key) in blocked}
         if forbidden_present:
             raise ValueError(
                 f"Record {idx} rejected: catalog must not include document contents or credentials "
@@ -232,6 +239,9 @@ def evaluate_stale_resources(
             if days_since > cycle:
                 reasons.append("review_overdue")
                 days_overdue = days_since - cycle
+                stale_count += 1
+            elif days_since < -1:  # One day allows for time zones ahead of UTC.
+                reasons.append("review_date_in_future")
                 stale_count += 1
 
         if reasons:
