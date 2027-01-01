@@ -1,5 +1,7 @@
 # Waypoint
 
+[Update history and changelog](CHANGELOG.md)
+
 A smarter file and resource manager for Microsoft Teams and SharePoint.
 
 Waypoint helps people find files, folders, channels, sites, lists and organizational resources across Microsoft 365 without navigating complicated workspace structures. It provides a searchable navigation layer over existing Microsoft services rather than replacing them.
