@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import stat
@@ -30,6 +31,13 @@ class _MockGraphClient:
 
 
 class OwnershipCatalogTests(unittest.TestCase):
+    def test_default_date_is_today(self) -> None:
+        today = dt.datetime.now(dt.timezone.utc).date()
+        record = dict(SYNTHETIC_OWNERSHIP_CATALOG[0], lastReviewed=(today - dt.timedelta(days=91)).isoformat())
+        report = evaluate_stale_resources([record])
+        self.assertIn("review_overdue", report["findings"][0]["reasons"])
+        self.assertGreaterEqual(report["referenceDate"], today.isoformat())
+
     def test_synthetic_catalog_validates_and_preserves_plain_records(self):
         validated = validate_ownership_catalog(SYNTHETIC_OWNERSHIP_CATALOG)
         self.assertEqual(len(validated), 8)

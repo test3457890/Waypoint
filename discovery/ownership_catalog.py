@@ -197,12 +197,15 @@ def validate_ownership_catalog(records: Sequence[Mapping[str, Any]]) -> list[dic
 def evaluate_stale_resources(
     records: Sequence[Mapping[str, Any]],
     *,
-    reference_date: str = "2026-12-26",
+    reference_date: str | None = None,
     default_stale_days: int = 90,
 ) -> dict[str, Any]:
-    """Identify stale, unreviewed, or ownerless resources using metadata only."""
+    """Identify stale, unreviewed, or ownerless resources using metadata only.
+
+    Without a reference_date this uses today's date in UTC, like the navigator page.
+    """
     validated = validate_ownership_catalog(list(records))
-    ref = _parse_iso_date(reference_date)
+    ref = _parse_iso_date(reference_date) if reference_date else dt.datetime.now(dt.timezone.utc).date()
 
     findings: list[dict[str, Any]] = []
     stale_count = 0
@@ -249,7 +252,7 @@ def evaluate_stale_resources(
             )
 
     return {
-        "referenceDate": reference_date,
+        "referenceDate": ref.isoformat(),
         "defaultStaleDays": default_stale_days,
         "metadataOnly": True,
         "documentContentsCopied": False,
